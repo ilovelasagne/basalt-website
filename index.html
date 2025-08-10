@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>basalt - Rock Solid Lockscreen</title>
+    <!-- Use Tailwind CSS for a clean, modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom CSS for the image carousel */
+        .carousel-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .carousel-image {
+            display: none;
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .carousel-image.active {
+            display: block;
+        }
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(31, 41, 55, 0.7);
+            color: #d1d5db;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 9999px;
+            transition-property: background-color, color;
+            transition-duration: 200ms;
+        }
+        .carousel-button:hover {
+            background-color: rgba(75, 85, 99, 0.9);
+            color: #f9fafb;
+        }
+        .carousel-button-left {
+            left: 1rem;
+        }
+        .carousel-button-right {
+            right: 1rem;
+        }
+        /* Add basic font-awesome for carousel arrows */
+        .fa {
+            font-size: 1.5rem;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen p-4">
+    <header class="flex justify-center mb-10">
+        <nav class="flex space-x-4 p-2 bg-gray-800 rounded-full shadow-lg border border-gray-700">
+            <button onclick="showPage('home-page')" class="nav-button bg-gray-700 text-white font-semibold py-2 px-6 rounded-full transition-colors duration-200 hover:bg-gray-600">Home</button>
+            <button onclick="showPage('about-page')" class="nav-button bg-gray-900 text-gray-400 font-semibold py-2 px-6 rounded-full transition-colors duration-200 hover:bg-gray-600 hover:text-white">About</button>
+        </nav>
+    </header>
+
+    <!-- Main Content for Home Page -->
+    <div id="home-page" class="page-content">
+        <main class="w-full max-w-2xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-8 md:p-12 border border-gray-800">
+            <!-- Header Section -->
+            <header class="text-center mb-10 md:mb-16">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-200">
+                    basalt
+                </h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-400 font-medium">
+                    A CLI based lockscreen that is rock solid.
+                </p>
+            </header>
+
+            <!-- Features Section -->
+            <section class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-200">Features</h2>
+                <p class="text-md text-gray-400">
+                    Basalt is a powerful, terminal-based lockscreen designed for stability and security. It proudly features
+                    <span class="font-semibold text-gray-200">face identification technology</span> to provide a modern,
+                    seamless unlocking experience. It's built for those who appreciate the power and simplicity of the command line.
+                </p>
+            </section>
+
+            <!-- Installation Section -->
+            <section class="mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-4 text-gray-200">Installation</h2>
+                <div class="bg-gray-800 rounded-lg p-4 font-mono text-sm md:text-base overflow-x-auto relative">
+                    <!-- Installation Command Container -->
+                    <pre id="install-command" class="text-gray-200 select-all">sudo curl -sL https://raw.githubusercontent.com/ilovelasagne/basalt/refs/heads/main/install.sh | bash</pre>
+                    
+                    <!-- Copy Button -->
+                    <button onclick="copyCommand()" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-gray-300 font-bold py-1 px-2 rounded-md transition-colors duration-200">
+                        Copy
+                    </button>
+                </div>
+                <!-- Copy confirmation message -->
+                <p id="copy-message" class="mt-2 text-center text-green-400 transition-opacity duration-300 opacity-0">Command copied!</p>
+                <p class="mt-4 text-center text-gray-400">
+                    You can also just download the install script.
+                </p>
+            </section>
+
+            <!-- Source Code Section -->
+            <section class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-200">Check out the code</h2>
+                <p class="text-md text-gray-400">
+                    If you want to check out the code without installing it, just
+                    <a href="https://github.com/ilovelasagne/basalt" class="text-blue-400 hover:underline font-semibold" target="_blank" rel="noopener noreferrer">download the source code from GitHub</a>.
+                </p>
+            </section>
+
+            <!-- Donations Section -->
+            <section class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-200">Support the Project</h2>
+                <p class="text-md text-gray-400">
+                    If you appreciate basalt and want to support its continued development, you can make a donation via e-transfer to:
+                </p>
+                <p class="mt-2 text-lg font-bold text-gray-200">
+                    <a href="mailto:christian.holtmann1@outlook.com" class="text-blue-400 hover:underline">christian.holtmann1@outlook.com</a>
+                </p>
+                <p class="mt-2 text-sm text-gray-500">
+                    Thank you for your support!
+                </p>
+            </section>
+
+            <!-- Footer -->
+            <footer class="text-center text-gray-600 text-sm mt-10 md:mt-16">
+                <p class="mt-4">&copy; Copyright Christian Holtmann 2025</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Main Content for About Page -->
+    <div id="about-page" class="page-content hidden">
+        <main class="w-full max-w-2xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-8 md:p-12 border border-gray-800">
+            <header class="text-center mb-8 md:mb-10">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-200">About basalt</h1>
+                <p class="mt-2 text-md text-gray-400">
+                    See what basalt looks like in action.
+                </p>
+            </header>
+            
+            <!-- GIF added here -->
+            <div class="mb-8">
+                <img src="gif.gif" alt="Basalt lockscreen demonstration GIF" class="w-full max-w-lg mx-auto rounded-xl shadow-lg border border-gray-700">
+            </div>
+
+            <!-- Image Carousel -->
+            <div class="carousel-container">
+                <img id="carousel-image-1" class="carousel-image active" src="https://placehold.co/1024x768/0f172a/d1d5db?text=Screenshot+1" alt="Screenshot 1">
+                <img id="carousel-image-2" class="carousel-image" src="https://placehold.co/1024x768/1f2937/9ca3af?text=Screenshot+2" alt="Screenshot 2">
+                <img id="carousel-image-3" class="carousel-image" src="https://placehold.co/1024x768/111827/9ca3af?text=Screenshot+3" alt="Screenshot 3">
+                <img id="carousel-image-4" class="carousel-image" src="https://placehold.co/1024x768/1f2937/d1d5db?text=Screenshot+4" alt="Screenshot 4">
+                <img id="carousel-image-5" class="carousel-image" src="https://placehold.co/1024x768/0f172a/d1d5db?text=Screenshot+5" alt="Screenshot 5">
+            
+                <button onclick="changeImage(-1)" class="carousel-button carousel-button-left">
+                    <i class="fa fa-chevron-left"></i>
+                </button>
+                <button onclick="changeImage(1)" class="carousel-button carousel-button-right">
+                    <i class="fa fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <p class="text-center text-sm text-gray-500 mt-4">Note: The screenshots are placeholders for now. Replace the image URLs with your actual screenshot paths (image1.jpg, etc.).</p>
+        </main>
+    </div>
+
+    <!-- JavaScript for page switching and carousel functionality -->
+    <script>
+        // Page switching logic
+        function showPage(pageId) {
+            const allPages = document.querySelectorAll('.page-content');
+            allPages.forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+
+            // Update active state of nav buttons
+            const navButtons = document.querySelectorAll('.nav-button');
+            navButtons.forEach(button => {
+                button.classList.remove('bg-gray-700', 'text-white');
+                button.classList.add('bg-gray-900', 'text-gray-400');
+            });
+            const activeButton = document.querySelector(`[onclick="showPage('${pageId}')"]`);
+            if (activeButton) {
+                activeButton.classList.remove('bg-gray-900', 'text-gray-400');
+                activeButton.classList.add('bg-gray-700', 'text-white');
+            }
+        }
+
+        // Image carousel logic
+        let currentImageIndex = 0;
+        const images = [
+            'https://placehold.co/1024x768/0f172a/d1d5db?text=Screenshot+1',
+            'https://placehold.co/1024x768/1f2937/9ca3af?text=Screenshot+2',
+            'https://placehold.co/1024x768/111827/9ca3af?text=Screenshot+3',
+            'https://placehold.co/1024x768/1f2937/d1d5db?text=Screenshot+4',
+            'https://placehold.co/1024x768/0f172a/d1d5db?text=Screenshot+5'
+        ];
+        
+        // This function will be called once the page is loaded to set the initial state
+        function initializeCarousel() {
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const carouselImages = document.querySelectorAll('.carousel-image');
+            carouselImages.forEach((image, index) => {
+                if (index === currentImageIndex) {
+                    image.classList.add('active');
+                } else {
+                    image.classList.remove('active');
+                }
+            });
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex >= images.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = images.length - 1;
+            }
+            updateCarousel();
+        }
+
+        // Copy functionality from home page
+        function copyCommand() {
+            const commandText = document.getElementById('install-command').innerText;
+            const copyMessage = document.getElementById('copy-message');
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = commandText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                copyMessage.classList.remove('opacity-0');
+                copyMessage.classList.add('opacity-100');
+                setTimeout(() => {
+                    copyMessage.classList.remove('opacity-100');
+                    copyMessage.classList.add('opacity-0');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                copyMessage.innerText = 'Failed to copy!';
+                copyMessage.classList.remove('opacity-0');
+                copyMessage.classList.add('opacity-100', 'text-red-400');
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        // Initialize the website on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home-page');
+            updateCarousel();
+        });
+    </script>
+</body>
+</html>
